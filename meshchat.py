@@ -1527,7 +1527,7 @@ class ReticulumMeshChat:
 
             # get latest lxmf message from database sent to us from the provided destination hash
             latest_lxmf_message = (database.LxmfMessage.select()
-                                   .where(database.LxmfMessage.destination_hash == self.local_lxmf_destination.hexhash)
+                                   .where(database.LxmfMessage.destination_hash == self.local_lxmf_destination.hash.hex())
                                    .where(database.LxmfMessage.source_hash == destination_hash)
                                    .order_by(database.LxmfMessage.id.desc())
                                    .get_or_none())
