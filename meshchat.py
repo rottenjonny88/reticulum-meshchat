@@ -2392,9 +2392,9 @@ class ReticulumMeshChat:
     def get_config_dict(self):
         return {
             "display_name": self.config.display_name.get(),
-            "identity_hash": self.identity.hexhash,
-            "lxmf_address_hash": self.local_lxmf_destination.hexhash,
-            "audio_call_address_hash": self.audio_call_manager.audio_call_receiver.destination.hexhash,
+            "identity_hash": self.identity.hash.hex(),
+            "lxmf_address_hash": self.local_lxmf_destination.hash.hex(),
+            "audio_call_address_hash": self.audio_call_manager.audio_call_receiver.destination.hash.hex(),
             "is_transport_enabled": self.reticulum.transport_enabled(),
             "auto_announce_enabled": self.config.auto_announce_enabled.get(),
             "auto_announce_interval_seconds": self.config.auto_announce_interval_seconds.get(),
@@ -2405,7 +2405,7 @@ class ReticulumMeshChat:
             "auto_send_failed_messages_to_propagation_node": self.config.auto_send_failed_messages_to_propagation_node.get(),
             "show_suggested_community_interfaces": self.config.show_suggested_community_interfaces.get(),
             "lxmf_local_propagation_node_enabled": self.config.lxmf_local_propagation_node_enabled.get(),
-            "lxmf_local_propagation_node_address_hash": self.message_router.propagation_destination.hexhash,
+            "lxmf_local_propagation_node_address_hash": self.message_router.propagation_destination.hash.hex(),
             "lxmf_preferred_propagation_node_destination_hash": self.config.lxmf_preferred_propagation_node_destination_hash.get(),
             "lxmf_preferred_propagation_node_auto_sync_interval_seconds": self.config.lxmf_preferred_propagation_node_auto_sync_interval_seconds.get(),
             "lxmf_preferred_propagation_node_last_synced_at": self.config.lxmf_preferred_propagation_node_last_synced_at.get(),
