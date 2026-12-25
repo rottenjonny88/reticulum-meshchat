@@ -2011,7 +2011,7 @@ class ReticulumMeshChat:
                 created_at = row[2]
 
                 # determine destination hash of other user
-                if source_hash == self.local_lxmf_destination.hexhash:
+                if source_hash == self.local_lxmf_destination.hash.hex():
                     other_user_hash = destination_hash
                 else:
                     other_user_hash = source_hash
